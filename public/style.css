@@ -1,0 +1,47 @@
+:root{--bg:#262421;--panel:#312e2b;--panel2:#3c3936;--text:#eee;--dim:#a7a29d;--accent:#81b64c;--light:#ebecd0;--dark:#739552}
+body[data-theme=wood]{--light:#f0d9b5;--dark:#a9744f}
+body[data-theme=blue]{--light:#dee3e6;--dark:#5d7f99}
+body[data-theme=purple]{--light:#eee6f5;--dark:#7d61a8}
+body[data-theme=night]{--light:#8b8b8b;--dark:#444}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.45 system-ui,sans-serif;display:flex;min-height:100vh}
+nav{width:190px;background:#1f1e1b;padding:12px;position:sticky;top:0;height:100vh;flex:none;overflow-y:auto}
+nav h1{font-size:18px;margin-bottom:14px;color:var(--accent)}
+nav a{display:block;padding:9px 10px;border-radius:6px;color:var(--text);text-decoration:none;font-weight:600}
+nav a.on,nav a:hover{background:var(--panel2)}
+main{flex:1;padding:18px;min-width:0}
+h2{margin-bottom:12px}h3{margin:14px 0 8px}
+button,select,input,textarea{font:inherit;color:var(--text);background:var(--panel2);border:0;border-radius:6px;padding:9px 13px}
+button{cursor:pointer;font-weight:600}button:hover{filter:brightness(1.15)}button.main{background:var(--accent);color:#fff}
+textarea{width:100%;min-height:80px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.game{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.boardwrap{width:min(100%,calc(100vh - 140px),640px);min-width:280px;flex:1 1 280px}
+.board{display:grid;aspect-ratio:1;width:100%;border-radius:4px;overflow:hidden;user-select:none;touch-action:manipulation}
+.sq{position:relative;background:var(--light);aspect-ratio:1;min-width:0}
+.sq.d{background:var(--dark);cursor:pointer}
+.sq.last{box-shadow:inset 0 0 0 100px #f6f66955}
+.sq.sel{box-shadow:inset 0 0 0 100px #f6f66999}
+.sq.hint{box-shadow:inset 0 0 0 4px #ffb300}
+.sq.to::after{content:'';position:absolute;inset:36%;border-radius:50%;background:#0005}
+.sq small{position:absolute;left:2px;bottom:0;font-size:9px;color:#fff9;pointer-events:none}
+.pc{position:absolute;inset:11%;border-radius:50%;box-shadow:0 3px 0 #0007,inset 0 0 0 4px #0002,inset 0 0 0 8px #fff2;display:flex;align-items:center;justify-content:center;font-size:min(5vw,30px);color:#e5b93c}
+.pc.w{background:#f4f1ea}.pc.b{background:#33302d}.pc.k::before{content:'♛'}
+.pc.moved{animation:pop .18s}@keyframes pop{from{transform:scale(1.18)}}
+.side{flex:1 1 260px;max-width:380px;background:var(--panel);border-radius:8px;padding:14px}
+.player{display:flex;gap:10px;align-items:center;padding:8px 0}
+.ava{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--panel2);flex:none}
+.clock{margin-left:auto;font:700 20px ui-monospace,monospace;background:#0006;padding:4px 10px;border-radius:5px}
+.moves{max-height:220px;overflow:auto;background:#0003;border-radius:6px;padding:8px;font-family:ui-monospace,monospace;font-size:13px}
+.moves span{display:inline-block;padding:1px 6px;cursor:pointer;border-radius:4px}.moves span.on{background:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.card{background:var(--panel);border-radius:8px;padding:14px;cursor:pointer;text-align:left}
+.card b{display:block}.dim{color:var(--dim);font-size:13px}
+.bar{height:10px;background:#222;border-radius:5px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:#eee;transition:width .3s}
+.big{font-size:30px;font-weight:800}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #fff1;text-align:left}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--accent);color:#fff;padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:.3s;font-weight:700;z-index:9}
+#toast.on{opacity:1}
+@media(max-width:760px){body{display:block;padding-bottom:62px}
+nav{position:fixed;bottom:0;top:auto;left:0;right:0;width:auto;height:auto;display:flex;overflow-x:auto;padding:6px;z-index:5}
+nav h1{display:none}nav a{white-space:nowrap;font-size:13px}main{padding:10px}.side{max-width:none}.boardwrap{flex-basis:100%;width:100%}}
